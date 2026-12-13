@@ -50,7 +50,10 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
 .hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}.hearts i{position:absolute;bottom:-40px;color:#9f4f62;opacity:0;animation:float 14s linear infinite;font:400 20px/1 Georgia,serif}.hearts i:nth-child(1){left:5%;animation-delay:-5s}.hearts i:nth-child(2){left:89%;animation-delay:-10s;font-size:16px}.hearts i:nth-child(3){left:18%;animation-delay:-14s;font-size:13px}.hearts i:nth-child(4){left:95%;animation-delay:-2s}.hearts i:nth-child(5){left:75%;animation-delay:-7s;font-size:13px}
 @keyframes float{0%{transform:translateY(0) rotate(-15deg);opacity:0}22%{opacity:.28}78%{opacity:.23}100%{transform:translate(18px,-110vh) rotate(22deg);opacity:0}}@media(min-width:700px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}.hearts{display:none}}
 .lock svg{width:19px;height:19px;vertical-align:middle;color:var(--rose)}
-.song{margin-block-start:25px;text-align:center}.song h2{font-size:1.25rem}.song .subtitle{margin-block:5px 12px}.song small{display:block;margin-block-start:12px;color:var(--muted);line-height:1.6}.song a{color:#753e48;text-underline-offset:3px}.song-frame{width:100%;height:max(200px,min(55vw,270px));border:0;border-radius:6px;display:block;margin-block-start:12px;background:#211b19}.song button+small{margin-block-start:12px}
+.song{position:fixed;z-index:10;inset-inline:8px;bottom:max(7px,env(safe-area-inset-bottom,0px));width:min(100% - 16px,405px);margin-inline:auto;padding:9px;background:var(--paper);border:1px solid #e3bbba;border-radius:10px;box-shadow:var(--shadow);text-align:center}
+.song h2{font-size:.93rem;font-weight:900;line-height:1.4}.song-titlebar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-block-end:6px;padding-inline:3px}.song button{min-height:44px;padding:5px 10px;font-size:.8rem}.song button[data-action=toggle]{min-height:36px;white-space:nowrap}.song small{display:block;color:var(--muted);line-height:1.45;font-size:.72rem;margin-block-start:4px}.song a{color:#753e48;text-underline-offset:2px}.song-frame{width:100%;height:200px;border:0;border-radius:5px;display:block;background:#271e1c}.song-body:has([hidden]){min-width:0}.song-fallback{padding:9px 5px}.song-status{min-width:0}.song-status:empty{display:none}
+body.has-song{overflow:hidden}.has-song main{width:100%;height:max(0px,calc(100dvh - var(--song-clearance,292px)));overflow:auto;overscroll-behavior-y:contain;padding-inline:max(18px,calc((100% - 560px)/2));padding-block-end:25px}
+@media(max-height:465px){.song{position:static;width:min(100% - 16px,405px);margin-block:0 12px}.has-song main{height:auto;overflow:visible}body.has-song{overflow:visible}}
 @media(prefers-reduced-motion:no-preference){
   .story.arrive .letter :is(.kicker,h2,.ruled,p,.mark){animation:ink-arrives .5s cubic-bezier(.22,.68,.29,1) var(--reveal,0ms) both;--rise:4px}
   .story.arrive .letter h2{--reveal:65ms}.story.arrive .letter .ruled{--reveal:135ms}.story.arrive .letter .ruled:last-of-type{--reveal:800ms}
@@ -112,14 +115,6 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
       </div>
       <p class="subtitle">سايبين المكان ده فاضي عشان نملاه سوا بصورنا.</p>
     </section>
-    <section id="song-card" class="panel song" aria-labelledby="song-title">
-      <span class="kicker">أغنيتنا</span>
-      <h2 id="song-title">كل يوم في عمري</h2>
-      <p class="subtitle">إليسا</p>
-      <button type="button" id="open-song" aria-controls="song-player">▶ شغّلي الأغنية</button>
-      <div id="song-player" hidden></div>
-      <small>لو يوتيوب طلب تسجيل دخول، <a href="https://www.youtube.com/watch?v=FGk7J-yXtCA" target="_blank" rel="noopener">افتحيها على يوتيوب</a> أو <a href="https://open.spotify.com/track/1Ojg3XHVyNgY3LNqFzDOud" target="_blank" rel="noopener">اسمعي النسخة الكاملة على سبوتيفاي</a>.</small>
-    </section>
     <footer class="panel finish center" style="margin-block-start:25px">
       <span class="mark" aria-hidden="true">♡</span>
       <p>ولسه في صور كتير ما اتصورتش.</p>
@@ -127,6 +122,14 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
     </footer>
   </article>
 </main>
+<aside id="song-card" class="song" aria-labelledby="song-title" hidden>
+  <div class="song-titlebar"><h2 id="song-title">كل يوم في عمري · إليسا</h2><button id="song-toggle" data-action="toggle" type="button" aria-expanded="true" aria-controls="song-body">صغّري</button></div>
+  <div id="song-body" class="song-body">
+    <div id="song-fallback" class="song-fallback" hidden><button id="open-song" type="button">▶ شغّلي الأغنية</button><small id="song-status" class="song-status" role="status"></small></div>
+    <div id="song-player"></div>
+    <small><a href="https://www.youtube.com/watch?v=FGk7J-yXtCA" target="_blank" rel="noopener">قناة إليسا على يوتيوب</a> · <a href="https://open.spotify.com/track/1Ojg3XHVyNgY3LNqFzDOud" target="_blank" rel="noopener">اسمعيها على سبوتيفاي</a></small>
+  </div>
+</aside>
 <noscript><p class="center">شغّلي JavaScript في المتصفح علشان الجواب يفتح.</p></noscript>
 <script>
 (() => {
@@ -140,22 +143,88 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
   const fields = Array.from(document.querySelectorAll('[data-unit]'));
   const main = document.querySelector('main');
   const songCard = document.getElementById('song-card');
+  const songBody = document.getElementById('song-body');
   const songPlayer = document.getElementById('song-player');
-  const openSong = document.getElementById('open-song');
-  function showSong() {
-    if (songPlayer.firstElementChild) return;
-    const frame = document.createElement('iframe');
+  const fallback = document.getElementById('song-fallback');
+  const status = document.getElementById('song-status');
+  const toggle = document.getElementById('song-toggle');
+  let yt, frame, ready = false, playing = false, checking;
+  function fitSong() {
+    if (songCard.hidden) return;
+    const bottom = parseFloat(getComputedStyle(songCard).bottom) || 0;
+    document.body.style.setProperty('--song-clearance', `${Math.ceil(songCard.getBoundingClientRect().height + bottom + 8)}px`);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(fitSong).observe(songCard);
+  window.addEventListener('resize', fitSong);
+  function visibleFrame() {
+    const b = frame.getBoundingClientRect();
+    const visible = Math.max(0, Math.min(b.bottom, window.innerHeight) - Math.max(b.top, 0));
+    return b.width >= 200 && b.height >= 200 && visible > b.height / 2;
+  }
+  function showFallback(message) {
+    window.clearTimeout(checking);
+    if (songCard.hidden) return;
+    fallback.hidden = false;
+    status.textContent = message || '';
+    fitSong();
+  }
+  function startSong() {
+    if (songCard.hidden) return;
+    if (!frame) initFrame();
+    if (!ready || !visibleFrame()) {
+      showFallback('أو دوسي تشغيل جوّه مشغّل يوتيوب.');
+      return;
+    }
+    fallback.hidden = true;
+    status.textContent = '';
+    playing = false;
+    try {
+      yt.playVideo();
+      yt.unMute();
+    } catch (_) {
+      showFallback('أو دوسي تشغيل جوّه مشغّل يوتيوب.');
+      return;
+    }
+    window.clearTimeout(checking);
+    checking = window.setTimeout(() => { if (!playing) showFallback('ممكن يوتيوب يطلب تسجيل دخول.'); }, 2800);
+  }
+  function initFrame() {
+    frame = document.createElement('iframe');
+    frame.id = 'elissa-yt';
     frame.className = 'song-frame';
     frame.title = 'كل يوم في عمري، إليسا، مشغّل يوتيوب الرسمي';
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = 'https://www.youtube.com/embed/FGk7J-yXtCA?autoplay=1&playsinline=1&rel=0';
+    const origin = location.origin === 'null' ? '' : '&origin=' + encodeURIComponent(location.origin);
+    frame.src = 'https://www.youtube.com/embed/FGk7J-yXtCA?enablejsapi=1&autoplay=0&playsinline=1&rel=0' + origin;
     songPlayer.append(frame);
-    songPlayer.hidden = false;
-    openSong.hidden = true;
   }
-  openSong.addEventListener('click', showSong);
+  initFrame();
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player(frame, {events:{
+      onReady: event => { ready = true; frame = event.target.getIframe(); event.target.mute(); },
+      onAutoplayBlocked: () => showFallback('أو دوسي تشغيل جوّه مشغّل يوتيوب.'),
+      onError: () => showFallback('لو يوتيوب ما شغّلهاش، افتحيها من اللينك تحت.'),
+      onStateChange: event => {
+        playing = event.data === 1;
+        if (playing) { window.clearTimeout(checking); fallback.hidden = true; status.textContent = ''; }
+      }
+    }});
+  };
+  const api = document.createElement('script');
+  api.src = 'https://www.youtube.com/iframe_api';
+  api.async = true;
+  document.head.append(api);
+  document.getElementById('open-song').addEventListener('click', startSong);
+  toggle.addEventListener('click', () => {
+    const hiding = !songBody.hidden;
+    if (hiding && ready) yt.pauseVideo();
+    songBody.hidden = hiding;
+    toggle.textContent = hiding ? 'افتحي المشغّل' : 'صغّري';
+    toggle.setAttribute('aria-expanded', String(!hiding));
+    fitSong();
+  });
   let timer;
   function tick() {
     const elapsed = Math.max(0, Math.floor((Date.now() - start) / 1000));
@@ -183,20 +252,24 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
     story.classList.add('arrive');
     timer = window.setInterval(tick, 250);
     goTo('letter-title');
-    // YouTube requires the player to be visible before scripted play.
-    // On the intended phone layout the song is below the story, so leave
-    // it to the reader to start rather than scrolling away from the letter.
-    const bounds = songCard.getBoundingClientRect();
-    if (bounds.top >= 0 && bounds.bottom + 200 <= window.innerHeight) showSong();
+    songBody.hidden = false;
+    toggle.textContent = 'صغّري';
+    toggle.setAttribute('aria-expanded', 'true');
+    songCard.hidden = false;
+    document.body.classList.add('has-song');
+    fitSong();
+    startSong();
   });
   word.addEventListener('input', () => { nudge.textContent = ''; });
   document.getElementById('restart').addEventListener('click', () => {
     window.clearInterval(timer);
     story.classList.remove('arrive');
     story.hidden = true;
-    songPlayer.replaceChildren();
-    songPlayer.hidden = true;
-    openSong.hidden = false;
+    window.clearTimeout(checking);
+    if (ready) yt.stopVideo();
+    fallback.hidden = true;
+    songCard.hidden = true;
+    document.body.classList.remove('has-song');
     gate.hidden = false;
     goTo('welcome');
   });
