@@ -145,7 +145,7 @@ body.has-player{overflow:hidden}
   const word = document.getElementById('word');
   const nudge = document.getElementById('nudge');
   const fields = Array.from(document.querySelectorAll('[data-unit]'));
-  const music =");b=s.index('  let timer;',a);s=s[:a]+'''  const music = document.getElementById('music');
+  const music = document.getElementById('music');
   const track = document.getElementById('track');
   const play = document.getElementById('play-toggle');
   const progress = document.getElementById('track-progress');
@@ -173,6 +173,7 @@ body.has-player{overflow:hidden}
     });
   }
   play.addEventListener('click', () => { if (track.paused) startMusic(); else track.pause(); });
+  for (const type of ['play', 'pause', 'timeupdate', 'durationchange']) track.addEventListener(type, syncMusic);
   let timer;
   function tick() {
     const elapsed = Math.max(0, Math.floor((Date.now() - start) / 1000));
