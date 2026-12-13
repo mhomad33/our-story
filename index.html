@@ -49,12 +49,21 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
 .album .subtitle{margin-block-start:19px}.finish p{margin:10px 0 16px}.finish{padding-block:26px}
 .hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}.hearts i{position:absolute;bottom:-40px;color:#9f4f62;opacity:0;animation:float 14s linear infinite;font:400 20px/1 Georgia,serif}.hearts i:nth-child(1){left:5%;animation-delay:-5s}.hearts i:nth-child(2){left:89%;animation-delay:-10s;font-size:16px}.hearts i:nth-child(3){left:18%;animation-delay:-14s;font-size:13px}.hearts i:nth-child(4){left:95%;animation-delay:-2s}.hearts i:nth-child(5){left:75%;animation-delay:-7s;font-size:13px}
 @keyframes float{0%{transform:translateY(0) rotate(-15deg);opacity:0}22%{opacity:.28}78%{opacity:.23}100%{transform:translate(18px,-110vh) rotate(22deg);opacity:0}}@media(min-width:700px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}.hearts{display:none}}
-.has-player main{padding-block-end:calc(114px + env(safe-area-inset-bottom,0px))}
+body.has-player{overflow:hidden}
+.has-player main{width:100%;height:calc(100dvh - var(--player-clearance, 80px));overflow:auto;overscroll-behavior-y:contain;padding-inline:max(18px, calc((100% - 560px) / 2));padding-block-end:26px;scroll-padding-block-end:26px}
+.lock svg{width:19px;height:19px;vertical-align:middle;color:var(--rose)}
 .music{position:fixed;z-index:12;inset-inline:0;bottom:max(9px,env(safe-area-inset-bottom,0px));width:min(100% - 24px,520px);margin-inline:auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding:7px 9px;background:#fff9f3;border:1px solid #e3bbba;border-radius:12px;box-shadow:0 4px 24px #693b4528}
 .music button{min-width:44px;min-height:44px;padding:0 10px;font-family:system-ui,sans-serif;font-size:15px}
 .track-title{display:block;color:#673945;font-size:.78rem;font-weight:900;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track-credit{display:block;color:var(--muted);font-size:.68rem;line-height:1.5;text-decoration-thickness:1px;text-underline-offset:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-credit,.credit-row a{display:inline;color:var(--muted);font-size:.68rem;line-height:1.5;text-decoration-thickness:1px;text-underline-offset:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.credit-row{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.68rem;line-height:1.5}
 .music progress{display:block;width:100%;height:5px;margin-block-start:5px;border:0;appearance:none;background:#f1ddd9;border-radius:10px;overflow:hidden;accent-color:#a95d6a}.music progress::-webkit-progress-bar{background:#f1ddd9}.music progress::-webkit-progress-value{background:#a95d6a}.music progress::-moz-progress-bar{background:#a95d6a}.music-status{display:block;color:var(--rose);font-size:.67rem;line-height:1.4}.music-status:empty{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .story.arrive .letter :is(.kicker,h2,.ruled,p,.mark){animation:ink-arrives .5s cubic-bezier(.22,.68,.29,1) var(--reveal,0ms) both;--rise:4px}
+  .story.arrive .letter h2{--reveal:65ms}.story.arrive .letter .ruled{--reveal:135ms}.story.arrive .letter .ruled:last-of-type{--reveal:800ms}
+  .story.arrive .letter p{--rise:9px;--reveal:190ms}.story.arrive .letter p:nth-child(2){--reveal:375ms}.story.arrive .letter p:nth-child(3){--reveal:560ms}.story.arrive .letter p:nth-child(4){--reveal:745ms}.story.arrive .letter .mark{--reveal:925ms;display:inline-block}
+  @keyframes ink-arrives{from{opacity:0;transform:translateY(var(--rise))}to{opacity:1;transform:translateY(0)}}
+}
 </style>
 </head>
 <body>
@@ -66,7 +75,7 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
     <p class="subtitle">مخصوص علشانك ♡</p>
     <div class="envelope" aria-hidden="true"><span class="label" dir="ltr">just for you</span><span class="seal">♡</span><span class="spark one">✧</span><span class="spark two">✦</span></div>
     <form id="unlock" class="panel" novalidate>
-      <span class="lock" aria-hidden="true">🔒</span>
+      <span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span>
       <label for="word" lang="en" dir="ltr">ENTER THE SECRET WORD</label>
       <input id="word" type="text" dir="ltr" placeholder="كلمة السر" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" aria-describedby="nudge">
       <button type="submit">افتحي الجواب ♡</button>
@@ -121,7 +130,7 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
   <button type="button" id="play-toggle" aria-label="شغّلي الموسيقى">▶</button>
   <div>
     <span class="track-title">ليلية شوبان رقم ٢</span>
-    <a class="track-credit" href="https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major%2C_Op._9.ogg" target="_blank" rel="noopener noreferrer">بيانو: بيتر جونستون · CC0</a>
+    <div class="credit-row"><a class="track-credit" href="https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major%2C_Op._9.ogg" target="_blank" rel="noopener noreferrer">بيانو: بيتر جونستون</a> <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">CC0</a></div>
     <progress id="track-progress" max="1" value="0" aria-label="تقدّم الموسيقى"></progress>
     <span id="music-status" class="music-status" role="status"></span>
   </div>
@@ -146,7 +155,15 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
   const play = document.getElementById('play-toggle');
   const progress = document.getElementById('track-progress');
   const musicStatus = document.getElementById('music-status');
-  track.volume = .28;
+  const main = document.querySelector('main');
+  track.volume = .24;
+  function sizePlayer() {
+    if (music.hidden) return;
+    const bottom = parseFloat(getComputedStyle(music).bottom) || 0;
+    document.body.style.setProperty('--player-clearance', `${Math.ceil(music.getBoundingClientRect().height + bottom + 10)}px`);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(sizePlayer).observe(music);
+  window.addEventListener('resize', sizePlayer);
   function syncMusic() {
     play.textContent = track.paused ? '▶' : 'Ⅱ';
     play.setAttribute('aria-label', track.paused ? 'شغّلي الموسيقى' : 'وقّفي الموسيقى');
@@ -169,6 +186,7 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
     fields.forEach((field, i) => { field.textContent = String(values[i]).padStart(i === 0 ? 1 : 2, '0'); });
   }
   function goTo(id) {
+    main.scrollTop = 0;
     window.scrollTo(0, 0);
     document.getElementById(id).focus({ preventScroll: true });
   }
@@ -185,8 +203,10 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
     tick();
     gate.hidden = true;
     story.hidden = false;
+    story.classList.add('arrive');
     music.hidden = false;
     document.body.classList.add('has-player');
+    sizePlayer();
     startMusic();
     timer = window.setInterval(tick, 250);
     goTo('letter-title');
@@ -194,6 +214,7 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
   word.addEventListener('input', () => { nudge.textContent = ''; });
   document.getElementById('restart').addEventListener('click', () => {
     window.clearInterval(timer);
+    story.classList.remove('arrive');
     story.hidden = true;
     music.hidden = true;
     track.pause();
