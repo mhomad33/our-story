@@ -49,14 +49,7 @@ button{border:1px solid #c78f92;background:linear-gradient(115deg,#e8c4c4,#f0d6d
 .album .subtitle{margin-block-start:19px}.finish p{margin:10px 0 16px}.finish{padding-block:26px}
 .hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}.hearts i{position:absolute;bottom:-40px;color:#9f4f62;opacity:0;animation:float 14s linear infinite;font:400 20px/1 Georgia,serif}.hearts i:nth-child(1){left:5%;animation-delay:-5s}.hearts i:nth-child(2){left:89%;animation-delay:-10s;font-size:16px}.hearts i:nth-child(3){left:18%;animation-delay:-14s;font-size:13px}.hearts i:nth-child(4){left:95%;animation-delay:-2s}.hearts i:nth-child(5){left:75%;animation-delay:-7s;font-size:13px}
 @keyframes float{0%{transform:translateY(0) rotate(-15deg);opacity:0}22%{opacity:.28}78%{opacity:.23}100%{transform:translate(18px,-110vh) rotate(22deg);opacity:0}}@media(min-width:700px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}.hearts{display:none}}
-body.has-player{overflow:hidden}
-.has-player main{width:100%;height:calc(100dvh - var(--player-clearance, 80px));overflow:auto;overscroll-behavior-y:contain;padding-inline:max(18px, calc((100% - 560px) / 2));padding-block-end:26px;scroll-padding-block-end:26px}
 .lock svg{width:19px;height:19px;vertical-align:middle;color:var(--rose)}
-.music{position:fixed;z-index:12;inset-inline:0;bottom:max(8px,env(safe-area-inset-bottom,0px));width:min(100% - 18px,525px);margin-inline:auto;display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:5px 8px;padding:8px;background:var(--paper);border:1px solid #e3bbba;border-radius:12px;box-shadow:0 4px 24px #693b4528}
-.cover{width:48px;height:48px;display:grid;place-items:center;background:linear-gradient(145deg,#f2d8cf,#d8a3a5);color:#703d49;border:1px solid #c29091;border-radius:6px;box-shadow:inset 0 0 0 3px #fff3;font:700 24px/1 Georgia,serif}.cover[data-index="1"]{background:linear-gradient(140deg,#f7ebe0,#e4bdb3)}.cover[data-index="2"]{background:linear-gradient(135deg,#ecd7dc,#bdadb9)}.cover[data-index="3"]{background:linear-gradient(135deg,#eadcd4,#b7c2ac)}
-.music-detail{min-width:0;font:400 .7rem/1.43 system-ui,sans-serif;color:var(--muted);text-align:start}.track-title,.track-artist{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track-title{color:#633844;font-size:.82rem;font-weight:800}.controls{display:flex;gap:0;align-items:center}.music button{min-width:44px;min-height:44px;padding:0;border:none;box-shadow:none;font-family:system-ui,sans-serif;font-size:13px;background:transparent;color:#68414a}.music button:hover{transform:none;background:#f5e3de}.music button:nth-child(2){border:1px solid #cc9ba1;background:linear-gradient(120deg,#e8c4c4,#f0d6d6)}
-.track-meter{display:flex;align-items:center;gap:8px;grid-column:1/-1;min-width:0}.track-meter progress{display:block;flex:1;width:0;height:4px;border:0;appearance:none;background:#efdbd6;border-radius:10px;overflow:hidden;accent-color:#a95d6a}.track-meter progress::-webkit-progress-bar{background:#efdbd6}.track-meter progress::-webkit-progress-value{background:#a95d6a}.track-meter progress::-moz-progress-bar{background:#a95d6a}.position{color:#69464c;font:700 .68rem/1.1 system-ui,sans-serif;white-space:nowrap}.music-status{grid-column:1/-1;display:block;color:var(--rose);font-size:.68rem;line-height:1.4}.music-status:empty{display:none}
-@media(max-height:425px){.music{position:static;margin-block-end:10px}.has-player main{height:auto;overflow:visible}body.has-player{overflow:visible}}
 @media(prefers-reduced-motion:no-preference){
   .story.arrive .letter :is(.kicker,h2,.ruled,p,.mark){animation:ink-arrives .5s cubic-bezier(.22,.68,.29,1) var(--reveal,0ms) both;--rise:4px}
   .story.arrive .letter h2{--reveal:65ms}.story.arrive .letter .ruled{--reveal:135ms}.story.arrive .letter .ruled:last-of-type{--reveal:800ms}
@@ -125,18 +118,6 @@ body.has-player{overflow:hidden}
     </footer>
   </article>
 </main>
-<aside class="music" id="music" aria-label="الموسيقى" hidden>
-  <div id="track-cover" class="cover" aria-hidden="true">♫</div>
-  <div class="music-detail" role="status"><span id="track-title" class="track-title"></span><span id="track-artist" class="track-artist"></span></div>
-  <div class="controls" dir="ltr">
-    <button type="button" id="play-prev" aria-label="المقطع السابق">◀◀</button>
-    <button type="button" id="play-toggle" aria-label="شغّلي الموسيقى">▶</button>
-    <button type="button" id="play-next" aria-label="المقطع التالي">▶▶</button>
-  </div>
-  <div class="track-meter"><progress id="track-progress" max="1" value="0" aria-label="تقدّم الموسيقى"></progress><output id="track-position" class="position" dir="ltr"></output></div>
-  <span id="music-status" class="music-status" role="status"></span>
-  <audio id="track" preload="none"></audio>
-</aside>
 <noscript><p class="center">شغّلي JavaScript في المتصفح علشان الجواب يفتح.</p></noscript>
 <script>
 (() => {
@@ -148,63 +129,6 @@ body.has-player{overflow:hidden}
   const word = document.getElementById('word');
   const nudge = document.getElementById('nudge');
   const fields = Array.from(document.querySelectorAll('[data-unit]'));
-  const music = document.getElementById('music');
-  const track = document.getElementById('track');
-  const play = document.getElementById('play-toggle');
-  const progress = document.getElementById('track-progress');
-  const musicStatus = document.getElementById('music-status');
-  const main = document.querySelector('main');
-  // All four recordings are CC0, linked to the verified publisher-hosted files.
-  const playlist = [
-    ['Desert Loop (Lo-Fi Remaster)', 'iamoneabe', 'https://opengameart.org/sites/default/files/desert_loops_2_0.mp3', '♫'],
-    ['Lovely Piano Song', 'Rafael Krux', 'https://freepd.cn/api/music/526f6d616e63652f4c6f76656c79205069616e6f20536f6e672e6d7033', '♡'],
-    ['Drifting Piano', 'HoliznaCC0', 'https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/uGFgbWaUKc0LLRnbLShVKZ7yhiK5nsxczsKgpcvW.mp3', '✦'],
-    ['Rainy Forest', 'Snabisch', 'https://frameclip.io/music/rainy-forest.m4a', '♪']
-  ];
-  let current = -1;
-  track.volume = .28;
-  function sizePlayer() {
-    if (music.hidden) return;
-    const bottom = parseFloat(getComputedStyle(music).bottom) || 0;
-    document.body.style.setProperty('--player-clearance', `${Math.ceil(music.getBoundingClientRect().height + bottom + 10)}px`);
-  }
-  if ('ResizeObserver' in window) new ResizeObserver(sizePlayer).observe(music);
-  window.addEventListener('resize', sizePlayer);
-  function syncMusic() {
-    play.textContent = track.paused ? '▶' : 'Ⅱ';
-    play.setAttribute('aria-label', track.paused ? 'شغّلي الموسيقى' : 'وقّفي الموسيقى');
-    progress.value = Number.isFinite(track.duration) && track.duration > 0 ? track.currentTime / track.duration : 0;
-  }
-  function startMusic() {
-    musicStatus.textContent = '';
-    track.play().catch(error => {
-      if (music.hidden || error.name === 'AbortError') return;
-      musicStatus.textContent = error.name === 'NotAllowedError' ? 'دوسي تشغيل علشان تسمعي الموسيقى.' : 'المقطع مش متاح دلوقتي. جرّبي اللي بعده.';
-      syncMusic();
-    });
-  }
-  function selectTrack(index, begin) {
-    current = (index + playlist.length) % playlist.length;
-    const [title, artist, src, mark] = playlist[current];
-    track.src = src;
-    const titleEl = document.getElementById('track-title');
-    titleEl.textContent = title;
-    titleEl.title = title;
-    document.getElementById('track-artist').textContent = artist;
-    const cover = document.getElementById('track-cover');
-    cover.dataset.index = current;
-    cover.textContent = mark;
-    document.getElementById('track-position').textContent = `${current + 1} / ${playlist.length}`;
-    progress.value = 0;
-    musicStatus.textContent = '';
-    syncMusic();
-    if (begin) startMusic();
-  }
-  play.addEventListener('click', () => { if (track.paused) startMusic(); else track.pause(); });
-  document.getElementById('play-prev').addEventListener('click', () => selectTrack(current - 1, true));
-  document.getElementById('play-next').addEventListener('click', () => selectTrack(current + 1, true));
-  track.addEventListener('ended', () => { if (!music.hidden) selectTrack(current + 1, true); });
-  for (const type of ['play', 'pause', 'timeupdate', 'durationchange']) track.addEventListener(type, syncMusic);
   let timer;
   function tick() {
     const elapsed = Math.max(0, Math.floor((Date.now() - start) / 1000));
@@ -212,7 +136,6 @@ body.has-player{overflow:hidden}
     fields.forEach((field, i) => { field.textContent = String(values[i]).padStart(i === 0 ? 1 : 2, '0'); });
   }
   function goTo(id) {
-    main.scrollTop = 0;
     window.scrollTo(0, 0);
     document.getElementById(id).focus({ preventScroll: true });
   }
@@ -230,10 +153,6 @@ body.has-player{overflow:hidden}
     gate.hidden = true;
     story.hidden = false;
     story.classList.add('arrive');
-    music.hidden = false;
-    document.body.classList.add('has-player');
-    selectTrack(0, true);
-    sizePlayer();
     timer = window.setInterval(tick, 250);
     goTo('letter-title');
   });
@@ -242,10 +161,6 @@ body.has-player{overflow:hidden}
     window.clearInterval(timer);
     story.classList.remove('arrive');
     story.hidden = true;
-    music.hidden = true;
-    track.pause();
-    if (track.readyState > 0) track.currentTime = 0;
-    document.body.classList.remove('has-player');
     gate.hidden = false;
     goTo('welcome');
   });
