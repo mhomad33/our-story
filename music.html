@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f5f2">
+<title>اختار الموسيقى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5f2;color:#292323;font:400 16px/1.65 'Noto Sans Arabic',Tahoma,sans-serif}main{width:min(100% - 32px,500px);margin:30px auto;padding-bottom:30px}header{margin:0 0 20px}h1{font-size:clamp(24px,7.2vw,32px);line-height:1.35;margin:0;font-weight:800}p,h2{margin:0}.intro{margin-block-start:8px;color:#514847}.track{padding:11px 13px;background:#fffdfb;border:1px solid #e4d8d2;border-radius:13px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;margin-block-start:10px}.track.playing{background:#eaf5f2;border-color:#4b8173}.topline{display:flex;align-items:center;gap:8px;justify-content:space-between}.number{color:#675552;font-size:.83rem;font-weight:800}.status{color:#285548;font-size:.75rem}.track h2{font:700 .96rem/1.25 system-ui,sans-serif;overflow-wrap:anywhere;text-align:start}bdi{display:block}.artist{color:#625756;font:400 .83rem/1.4 system-ui,sans-serif;margin:3px 0 5px}.track button{min-width:44px;min-height:44px;border-radius:50%;border:1px solid #8b7771;background:#f7efeb;color:#312622;cursor:pointer;font-size:15px;line-height:1}.track.playing button{background:#cbe8df;border-color:#3e6f61}.track button:focus-visible{outline:2px solid #326154;outline-offset:3px}.meter{display:flex;align-items:center;gap:8px}.meter progress{border:0;flex:1;width:0;height:6px;accent-color:#468170}.meter time{color:#534845;font:400 .76rem/1.3 system-ui,sans-serif}.error{font-size:.78rem;color:#733b46}.error:empty{display:none}footer{font-size:.8rem;margin-top:18px}a{color:#514847;text-underline-offset:3px}
+</style></head><body><main>
+<header><h1>اختار الموسيقى</h1><p class="intro">اسمع الأربع اختيارات، وقولي رقم اللي عجبك.</p></header>
+<section id="tracks" aria-label="اختيارات الموسيقى"></section>
+<footer>المقاطع الأربعة متاحة برخصة <a href="https://creativecommons.org/publicdomain/zero/1.0/" dir="ltr">CC0 1.0</a>.</footer>
+<noscript>شغّل JavaScript علشان تظهر المشغّلات.</noscript>
+</main><script>
+'use strict';
+const options = [
+ ['Desert Loop (Lo-Fi Remaster)', 'iamoneabe', '1:04', 'https://opengameart.org/sites/default/files/desert_loops_2_0.mp3'],
+ ['Lovely Piano Song', 'Rafael Krux', '1:36', 'https://freepd.cn/api/music/526f6d616e63652f4c6f76656c79205069616e6f20536f6e672e6d7033'],
+ ['Drifting Piano', 'HoliznaCC0', '1:50', 'https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/uGFgbWaUKc0LLRnbLShVKZ7yhiK5nsxczsKgpcvW.mp3'],
+ ['Rainy Forest', 'Snabisch', '1:38', 'https://frameclip.io/music/rainy-forest.m4a']
+];
+const players = [];
+options.forEach(([title, artist, length, src], index) => {
+ const n = index + 1;
+ const card = document.createElement('article'); card.className = 'track';
+ card.innerHTML = `<button type="button">▶</button><div><div class="topline"><p class="number">اختيار ${n}</p><p class="status" role="status"></p></div><h2><bdi dir="ltr"></bdi></h2><p class="artist"><bdi dir="ltr"></bdi></p><div class="meter" dir="ltr"><progress max="1" value="0" aria-label="تقدّم المقطع ${n}"></progress><time></time></div><p class="error" role="status"></p></div><audio preload="none"></audio>`;
+ card.querySelector('h2 bdi').textContent = title;
+ card.querySelector('.artist bdi').textContent = artist;
+ card.querySelector('time').textContent = length;
+ const audio = card.querySelector('audio'); audio.src = src; players.push(audio);
+ const button = card.querySelector('button');
+ const error = card.querySelector('.error');
+ const status = card.querySelector('.status');
+ const progress = card.querySelector('progress');
+ function sync() {
+  const active = !audio.paused && !audio.ended;
+  card.classList.toggle('playing', active);
+  button.textContent = active ? 'Ⅱ' : '▶';
+  button.setAttribute('aria-label', `${active ? 'إيقاف مؤقت للمقطع' : 'تشغيل المقطع'} ${n}`);
+  status.textContent = active ? 'شغّال دلوقتي' : '';
+  progress.value = audio.duration > 0 ? audio.currentTime / audio.duration : 0;
+ }
+ button.addEventListener('click', async () => {
+  error.textContent = '';
+  if (!audio.paused) { audio.pause(); return; }
+  players.forEach(p => { if (p !== audio) p.pause(); });
+  try { await audio.play(); }
+  catch (err) { if (err.name !== 'AbortError') error.textContent = 'المقطع مش متاح دلوقتي.'; }
+ });
+ ['play','pause','timeupdate','ended'].forEach(e => audio.addEventListener(e,sync));
+ sync(); document.getElementById('tracks').append(card);
+});
+</script></body></html>
