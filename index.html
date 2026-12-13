@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&amp;text=%F0%9F%A4%8D%F0%9F%92%9E%F0%9F%94%84%F0%9F%94%92%F0%9F%98%82" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&amp;text=%F0%9F%A4%8D%F0%9F%92%9E%F0%9F%94%84%F0%9F%98%82%F0%9F%98%8D%F0%9F%A5%B9%E2%9D%A4%EF%B8%8F" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@800;900&amp;display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#2c1b14;--muted:#684d43;--rose:#8e4b55;--ground:#fdf6ee;--paper:#fef9f3;--pink:#d4a5a5;--line:#e8d4c5;--shadow:0 9px 32px #74423312,0 1px 3px #6a382917;--hand:Caveat,cursive}
@@ -60,9 +60,14 @@ body.has-player{overflow:hidden}
 
 @media(prefers-reduced-motion:no-preference){
   .story.arrive .letter :is(.kicker,h2,.ruled,p,.mark){animation:ink-arrives .5s cubic-bezier(.22,.68,.29,1) var(--reveal,0ms) both;--rise:4px}
-  .story.arrive .letter h2{--reveal:65ms}.story.arrive .letter .ruled{--reveal:135ms}.story.arrive .letter .ruled:last-of-type{--reveal:800ms}
-  .story.arrive .letter p{--rise:9px;--reveal:190ms}.story.arrive .letter p:nth-child(2){--reveal:375ms}.story.arrive .letter p:nth-child(3){--reveal:560ms}.story.arrive .letter p:nth-child(4){--reveal:745ms}.story.arrive .letter .mark{--reveal:925ms;display:inline-block}
+  .story.arrive .letter h2{--reveal:65ms}.story.arrive .letter .ruled{--reveal:135ms}.story.arrive .letter .ruled:last-of-type{--reveal:1320ms}
+  .story.arrive .letter p{--rise:8px;--reveal:180ms}.story.arrive .letter p:nth-child(2){--reveal:300ms}.story.arrive .letter p:nth-child(3){--reveal:420ms}.story.arrive .letter p:nth-child(4){--reveal:540ms}.story.arrive .letter p:nth-child(5){--reveal:660ms}.story.arrive .letter p:nth-child(6){--reveal:780ms}.story.arrive .letter p:nth-child(7){--reveal:900ms}.story.arrive .letter p:nth-child(8){--reveal:1020ms}.story.arrive .letter p:nth-child(9){--reveal:1140ms}.story.arrive .letter p:nth-child(10){--reveal:1260ms}.story.arrive .letter .mark{--reveal:1410ms;display:inline-block}
   @keyframes ink-arrives{from{opacity:0;transform:translateY(var(--rise))}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:no-preference){
+  .reveal-entered{animation:section-arrives .42s cubic-bezier(.2,.7,.3,1) var(--reveal-offset,0ms) both}
+  .gallery .frame:nth-child(2n+3){--reveal-offset:55ms}
+  @keyframes section-arrives{from{opacity:.66;translate:0 11px}to{opacity:1;translate:0 0}}
 }
 </style>
 </head>
@@ -90,14 +95,20 @@ body.has-player{overflow:hidden}
       <div class="ruled" aria-hidden="true">◆</div>
       <div id="letter-body">
         <p>من يوم ٢٦ أكتوبر، وأنا بقيت أحب أحكيلك حتى الحاجات اللي ملهاش لازمة.</p>
-        <p>عشان معاكي الكلام العادي بيبقى أحلى، والضحكة بتيجي لوحدها.</p>
+        <p>عشان معاكي الكلام العادي بيبقى أحلى، والضحكة بتيجي لوحدها. <span class="emoji">😍</span></p>
+        <p>وإنتي بتضحكي، أنا بنسى أنا كنت بقول إيه. <span class="emoji">🥹</span></p>
+        <p>مهما الدنيا زحمت، رجوعي ليكي هو أهدى حاجة في يومي.</p>
+        <p>وأنا بكتب الكلام ده وأنا مبتسم، عشان إنتي بتبسطيني وإنتي مش موجودة.</p>
+        <p>كل حاجة حلوة بشوفها بفكرك فيها، وكل حاجة وحشة بتخف لما أكلمك.</p>
         <p>وعملتلك ركن صغير لينا هنا… بس اختيار أول صورة عليكي، دي مش مسؤوليتي <span class="emoji">😂</span></p>
+        <p>إنتي مش حاجة في يومي… إنتي اليوم نفسه. <span class="emoji">❤️</span></p>
+        <p>وربنا يخليكي ليا، ويخلي كل يوم معاكي أحلى من اللي قبله.</p>
         <p>بحبك أوي. <span class="emoji">🤍</span></p>
       </div>
       <div class="ruled" aria-hidden="true">◆</div>
       <span class="mark" dir="ltr" aria-hidden="true">xoxo</span>
     </section>
-    <section class="panel center" aria-labelledby="start-title">
+    <section class="panel center" data-reveal aria-labelledby="start-title">
       <span class="kicker">من أول يوم</span>
       <h2 id="start-title">بدايتنا <span class="emoji">💞</span></h2>
       <p class="subtitle">سوا من <bdi dir="ltr">26/10/2026</bdi></p>
@@ -106,20 +117,20 @@ body.has-player{overflow:hidden}
       </div>
     </section>
     <section class="panel album" aria-labelledby="album-title">
-      <span class="kicker">ألبومنا الصغير</span>
-      <h2 id="album-title">مكان لصورنا</h2>
+      <span class="kicker" data-reveal>ألبومنا الصغير</span>
+      <h2 id="album-title" data-reveal>مكان لصورنا</h2>
       <div class="gallery">
-        <figure class="frame first"><div class="well"><time datetime="2026-10-26" dir="ltr">26/10/2026</time></div></figure>
-        <figure class="frame" aria-label="إطار فاضي للصورة الأولى"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
-        <figure class="frame" aria-label="إطار فاضي للصورة التانية"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
-        <figure class="frame" aria-label="إطار فاضي للصورة التالتة"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
-        <figure class="frame" aria-label="إطار فاضي للصورة الرابعة"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
-        <figure class="frame" aria-label="إطار فاضي للصورة الخامسة"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
-        <figure class="frame" aria-label="إطار فاضي للصورة السادسة"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
+        <figure class="frame first" data-reveal><div class="well"><time datetime="2026-10-26" dir="ltr">26/10/2026</time></div></figure>
+        <figure class="frame" data-reveal aria-label="إطار فاضي للصورة الأولى"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
+        <figure class="frame" data-reveal aria-label="إطار فاضي للصورة التانية"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
+        <figure class="frame" data-reveal aria-label="إطار فاضي للصورة التالتة"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
+        <figure class="frame" data-reveal aria-label="إطار فاضي للصورة الرابعة"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
+        <figure class="frame" data-reveal aria-label="إطار فاضي للصورة الخامسة"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
+        <figure class="frame" data-reveal aria-label="إطار فاضي للصورة السادسة"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
       </div>
       <p class="subtitle">سايبين المكان ده فاضي عشان نملاه سوا بصورنا.</p>
     </section>
-    <footer class="panel finish center" style="margin-block-start:25px">
+    <footer class="panel finish center" data-reveal style="margin-block-start:25px">
       <span class="mark" aria-hidden="true">♡</span>
       <p>ولسه في صور كتير ما اتصورتش.</p>
       <button id="restart" type="button"><span class="emoji">🔄</span> من الأول</button>
@@ -174,6 +185,21 @@ body.has-player{overflow:hidden}
   }
   play.addEventListener('click', () => { if (track.paused) startMusic(); else track.pause(); });
   for (const type of ['play', 'pause', 'timeupdate', 'durationchange']) track.addEventListener(type, syncMusic);
+  // Unobserved content always stays visible. Observation only adds a short
+  // entrance effect, then unobserves each item for the rest of this visit.
+  let revealObserver;
+  function watchReveals() {
+    if (revealObserver || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    revealObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || story.hidden) continue;
+        const item = entry.target;
+        item.classList.add('reveal-entered');
+        revealObserver.unobserve(item);
+      }
+    }, {root: null, threshold: .1});
+    story.querySelectorAll('[data-reveal]').forEach(item => revealObserver.observe(item));
+  }
   let timer;
   function tick() {
     const elapsed = Math.max(0, Math.floor((Date.now() - start) / 1000));
@@ -205,6 +231,7 @@ body.has-player{overflow:hidden}
     startMusic();
     timer = window.setInterval(tick, 250);
     goTo('letter-title');
+    watchReveals();
   });
   word.addEventListener('input', () => { nudge.textContent = ''; });
   document.getElementById('restart').addEventListener('click', () => {
