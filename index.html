@@ -59,15 +59,9 @@ body.has-player{overflow:hidden}
 .track-meter{display:block;grid-column:1/-1;width:100%;height:4px;border:0;appearance:none;background:#efdbd6;border-radius:10px;overflow:hidden;accent-color:#a95d6a}.track-meter::-webkit-progress-bar{background:#efdbd6}.track-meter::-webkit-progress-value{background:#a95d6a}.track-meter::-moz-progress-bar{background:#a95d6a}.music-status{grid-column:1/-1;display:block;color:var(--rose);font-size:.68rem;line-height:1.4}.music-status:empty{display:none}
 
 @media(prefers-reduced-motion:no-preference){
-  .story.arrive .letter :is(.kicker,h2,.ruled,p,.mark){animation:ink-arrives .5s cubic-bezier(.22,.68,.29,1) var(--reveal,0ms) both;--rise:4px}
-  .story.arrive .letter h2{--reveal:65ms}.story.arrive .letter .ruled{--reveal:135ms}.story.arrive .letter .ruled:last-of-type{--reveal:1320ms}
-  .story.arrive .letter p{--rise:8px;--reveal:180ms}.story.arrive .letter p:nth-child(2){--reveal:300ms}.story.arrive .letter p:nth-child(3){--reveal:420ms}.story.arrive .letter p:nth-child(4){--reveal:540ms}.story.arrive .letter p:nth-child(5){--reveal:660ms}.story.arrive .letter p:nth-child(6){--reveal:780ms}.story.arrive .letter p:nth-child(7){--reveal:900ms}.story.arrive .letter p:nth-child(8){--reveal:1020ms}.story.arrive .letter p:nth-child(9){--reveal:1140ms}.story.arrive .letter p:nth-child(10){--reveal:1260ms}.story.arrive .letter .mark{--reveal:1410ms;display:inline-block}
-  @keyframes ink-arrives{from{opacity:0;transform:translateY(var(--rise))}to{opacity:1;transform:translateY(0)}}
-}
-@media(prefers-reduced-motion:no-preference){
-  .reveal-entered{animation:section-arrives .42s cubic-bezier(.2,.7,.3,1) var(--reveal-offset,0ms) both}
-  .gallery .frame:nth-child(2n+3){--reveal-offset:55ms}
-  @keyframes section-arrives{from{opacity:.66;translate:0 11px}to{opacity:1;translate:0 0}}
+  .reveal-waiting{opacity:0}
+  .reveal-entered{animation:section-arrives .36s cubic-bezier(.2,.7,.3,1) var(--turn,0ms) both}
+  @keyframes section-arrives{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
 }
 </style>
 </head>
@@ -128,7 +122,7 @@ body.has-player{overflow:hidden}
         <figure class="frame" data-reveal aria-label="إطار فاضي للصورة الخامسة"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
         <figure class="frame" data-reveal aria-label="إطار فاضي للصورة السادسة"><div class="well" aria-hidden="true">♡</div><figcaption></figcaption></figure>
       </div>
-      <p class="subtitle">سايبين المكان ده فاضي عشان نملاه سوا بصورنا.</p>
+      <p class="subtitle" data-reveal>سايبين المكان ده فاضي عشان نملاه سوا بصورنا.</p>
     </section>
     <footer class="panel finish center" data-reveal style="margin-block-start:25px">
       <span class="mark" aria-hidden="true">♡</span>
@@ -185,21 +179,53 @@ body.has-player{overflow:hidden}
   }
   play.addEventListener('click', () => { if (track.paused) startMusic(); else track.pause(); });
   for (const type of ['play', 'pause', 'timeupdate', 'durationchange']) track.addEventListener(type, syncMusic);
-  // Unobserved content always stays visible. Observation only adds a short
-  // entrance effect, then unobserves each item for the rest of this visit.
-  let revealObserver;
-  function watchReveals() {
-    if (revealObserver || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    revealObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting || story.hidden) continue;
-        const item = entry.target;
-        item.classList.add('reveal-entered');
-        revealObserver.unobserve(item);
-      }
-    }, {root: null, threshold: .1});
-    story.querySelectorAll('[data-reveal]').forEach(item => revealObserver.observe(item));
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const revealItems = Array.from(story.querySelectorAll('[data-reveal], .letter .kicker, .letter h2, .letter .ruled, #letter-body p, .letter .mark'));
+  let pending = [], revealRAF = 0, observer;
+  function scheduleReveals() {
+    if (revealRAF || story.hidden) return;
+    revealRAF = requestAnimationFrame(updateReveals);
   }
+  function updateReveals() {
+    revealRAF = 0;
+    if (story.hidden) return;
+    const area = main.getBoundingClientRect();
+    const top = Math.max(0, area.top), end = Math.min(innerHeight, area.bottom);
+    let turn = 0;
+    pending = pending.filter(el => {
+      const rect = el.getBoundingClientRect();
+      if (!reduceMotion.matches && rect.top >= end - 6) return true;
+      el.classList.remove('reveal-waiting');
+      if (!reduceMotion.matches && rect.bottom > top + 6) {
+        el.style.setProperty('--turn', Math.min(turn++, 8) * 100 + 'ms');
+        el.classList.add('reveal-entered');
+      }
+      if (observer) observer.unobserve(el);
+      return false;
+    });
+  }
+  function watchReveals() {
+    if (reduceMotion.matches) return;
+    pending = revealItems.slice();
+    pending.forEach(el => el.classList.add('reveal-waiting'));
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(scheduleReveals, {threshold:[0, .1]});
+      pending.forEach(el => observer.observe(el));
+    }
+    // The scroll listener also checks the real viewport when the observer is
+    // unavailable, and quickly clears any items already passed on a fast scroll.
+    updateReveals();
+  }
+  function resetReveals() {
+    if (observer) { observer.disconnect(); observer = undefined; }
+    if (revealRAF) { cancelAnimationFrame(revealRAF); revealRAF = 0; }
+    pending = [];
+    revealItems.forEach(el => { el.classList.remove('reveal-waiting', 'reveal-entered'); el.style.removeProperty('--turn'); });
+  }
+  main.addEventListener('scroll', scheduleReveals, {passive:true});
+  window.addEventListener('scroll', scheduleReveals, {passive:true});
+  window.addEventListener('resize', scheduleReveals);
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', scheduleReveals);
   let timer;
   function tick() {
     const elapsed = Math.max(0, Math.floor((Date.now() - start) / 1000));
@@ -224,7 +250,6 @@ body.has-player{overflow:hidden}
     tick();
     gate.hidden = true;
     story.hidden = false;
-    story.classList.add('arrive');
     music.hidden = false;
     document.body.classList.add('has-player');
     sizePlayer();
@@ -236,7 +261,7 @@ body.has-player{overflow:hidden}
   word.addEventListener('input', () => { nudge.textContent = ''; });
   document.getElementById('restart').addEventListener('click', () => {
     window.clearInterval(timer);
-    story.classList.remove('arrive');
+    resetReveals();
     story.hidden = true;
     music.hidden = true;
     track.pause();
